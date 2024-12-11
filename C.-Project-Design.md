@@ -1,6 +1,12 @@
 
 # 1: VGA Controller
 ## 1.1: General Design
+The general design of the VGA controller uses two frame buffers controlled by a master. The controller takes a memory address and 32-bit data as input and will store the data at that address in the master buffer. The input data consists of 4 bytes. the first byte (starting at bit-32) contains an ASCII code. The other three bytes contain red, green, and blue color values in that order.
+
+Each frame, one of the two frame buffers outputs its contents to the display, and the other frame buffer writes the current contents of the master buffer to itself. After each buffer finishes its task, their functions swap. The addition of the master buffer allows asynchronous writing, as the switching of the two frame buffers does not affect the master buffer's function. This also simplifies interactions between the VGA controller and processor.
+
+When data is read from the frame buffer, it is decoded into pixel data using an ASCII bitmap stored in a ROM. The pixel data is then sent to the VGA driver, which implements proper VGA timings and sends output signals to the monitor. 
+
 ## 1.2: File Functions
 ### 1.2.1: vga_driver.v
 The vga_driver module is what drives and times the signals to the VGA port on the FPGA. The module consists of two finite state machines, one that controls horizontal timing and synchronization, and one that controls vertical timing and synchronization. Each FSM has four states: Display, Front Porch, Sync, and Back Porch. They are clocked by a 25MHz clock from the clock_divider module. The horizontal states are controlled by a counter that iterates every clock cycle. The vertical states use a similar counter that iterates every full cycle of the horizontal states. It uses standard timings for a 640x480@60Hz display output (seen near the top of the module), with the horizontal timings in clock cycles and the vertical timings in number of lines (see more information on timings here: http://www.tinyvga.com/vga-timing/640x480@60Hz).
