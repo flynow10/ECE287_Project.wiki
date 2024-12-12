@@ -82,3 +82,12 @@ The final piece of code in the vga_controller is the FSM to control the switchin
 The ascii_master_controller is the top-level module for the full VGA controller. Its primary purpose is to implement a third buffer, the master buffer, that can be accessed without synchronizing timings with the frame buffer and vga_driver. the master buffer itself is a dual port RAM with the same properties as the frame buffers (4800 32-bit words: ASCII, red, green, blue). A finite state machine within the module will detect when the frame buffers are switched, then write the contents of the master buffer to the write buffer. Once it is done writing, it will set the vga_write_done signal to high, which signals that the frame buffer can safely switch. After the buffer switches, the vga_write_done signal will go low, and the cycle will repeat.
 
 The dual-port nature of the master buffer enables simultaneous reads and writes, so a character can be written to the master buffer asynchronously, as it will be transferred to the frame buffer during the next write cycle.
+
+# 2: RISC-V Processor
+## 2.1: General Design
+## 2.2: File Functions
+### 2.2.1: RISC_V.v
+### 2.2.2: instruction_decoder.v
+### 2.2.3: register_file.v
+### 2.2.4: ALU.v
+### 2.2.5: 
