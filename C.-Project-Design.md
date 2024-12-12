@@ -129,7 +129,7 @@ During this step, operands are passed to the ALU according to the rs1_use_pc and
 #### Read Memory
 This step includes two states (MEM_ACCESS, WAIT_MEM_ACCESS) during which the memory address is set to the ALU output in preparation for the update step.
 
-### Update
+#### Update
 This step includes three states (UPDATE, WAIT_UPDATE, CLEANUP_UPDATE). The UPDATE state includes combinational logic to write the correct values into the destination register, program counter, VGA controller, and memory. The WAIT_UPDATE state allows the byte addressable write to the memory. This state may take multiple clock cycles and is only used when storing to memory. The CLEANUP_UPDATE state disables the write enable signals on the register file, VGA controller, and memory.
 
 #### Debug States and Error Handling
@@ -137,8 +137,9 @@ The remaining states in the FSM are used for debugging (GET_REG, WAIT_REG, DISP_
 
 ### 2.2.2: instruction_decoder.v
 
-Following the RISC-V ISA for instruction formats
+Following the RISC-V ISA for instruction formats the instruction decoder takes a 32 bit instruction as input and outputs a set of control flags.
 
+There are 6 types of instructions described by the ISA:
 <table>
   <thead>
     <tr>
@@ -236,8 +237,58 @@ Following the RISC-V ISA for instruction formats
   </tbody>
 </table>
 
+Notably, the instruction decoder also parses and sign extends the various formats for the immediate values using the sign extender utility module.
+
 ### 2.2.3: sign_extender.v
+
+This is a simple utility module which sign extends a given input. It is a parameterized modules, so you can specify at compile time how many bits to sign extend.
+
 ### 2.2.4: register_file.v
+
+This contains the 32 general purpose registers defined by the ISA. It's implementation is relatively simple using an array of 32 data flip flops, each storing 32 bits.
+
+The RISC-V spec also gives recommendation for the usage of each of the registers
+
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>ABI Name</th>
+<th>Description</th>
+<th>Saver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x0</td>
+<td>zero</td>
+<td>Hard-wired zero</td>
+<td>—</td>
+</tr>
+<tr>
+x1 ra Return address Caller
+</tr>
+<tr>
+x2 sp Stack pointer Callee
+x3 gp Global pointer —
+x4 tp Thread pointer —
+x5 t0 Temporary/alternate link register Caller
+x6–7 t1–2 Temporaries Caller
+x8 s0/fp Saved register/frame pointer Callee
+x9 s1 Saved register Callee
+x10–11 a0–1 Function arguments/return values Caller
+x12–17 a2–7 Function arguments Caller
+x18–27 s2–11 Saved registers Callee
+x28–31 t3–6 Temporaries Caller
+f0–7 ft0–7 FP temporaries Caller
+f8–9 fs0–1 FP saved registers Callee
+f10–11 fa0–1 FP arguments/return values Caller
+f12–17 fa2–7 FP arguments Caller
+f18–27 fs2–11 FP saved registers Callee
+f28–31 ft8–11 FP temporaries Caller
+</tbody>
+</table>
+
 ### 2.2.5: ALU.v
 ### 2.2.6: byte_addressable.v
 ### 2.2.7: branch_condition.v
