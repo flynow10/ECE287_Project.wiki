@@ -85,6 +85,9 @@ The dual-port nature of the master buffer enables simultaneous reads and writes,
 
 # 2: RISC-V Processor
 ## 2.1: General Design
+
+The processor is an implementation of the RISC-V ISA specification using a Von-Neumann architecture meaning the instruction memory and data memory are stored in the same memory space. Programs are loaded into memory using the Intel .mif (memory initialization files) and executed using a 5 stage finite state machine. The processor is connected to the ascii master controller through a memory mapped I/O port allowing it to print to the screen with a special write character routine.
+
 ## 2.2: File Functions
 ### 2.2.1: RISC_V.v
 This contains the main control loop of the processor and all of the logic for updating register, interfacing with memory, and modifying the program counter.
@@ -247,7 +250,7 @@ This is a simple utility module which sign extends a given input. It is a parame
 
 This contains the 32 general purpose registers defined by the ISA. It's implementation is relatively simple using an array of 32 data flip flops, each storing 32 bits.
 
-The RISC-V spec also gives recommendation for the usage of each of the registers
+The RISC-V spec also gives recommendations for the usage of each of the registers.
 
 <table>
 <thead>
@@ -266,30 +269,46 @@ The RISC-V spec also gives recommendation for the usage of each of the registers
 <td>—</td>
 </tr>
 <tr>
-x1 ra Return address Caller
+<td>x1</td> <td>ra</td> <td>Return address</td> <td>Caller</td>
 </tr>
 <tr>
-x2 sp Stack pointer Callee
-x3 gp Global pointer —
-x4 tp Thread pointer —
-x5 t0 Temporary/alternate link register Caller
-x6–7 t1–2 Temporaries Caller
-x8 s0/fp Saved register/frame pointer Callee
-x9 s1 Saved register Callee
-x10–11 a0–1 Function arguments/return values Caller
-x12–17 a2–7 Function arguments Caller
-x18–27 s2–11 Saved registers Callee
-x28–31 t3–6 Temporaries Caller
-f0–7 ft0–7 FP temporaries Caller
-f8–9 fs0–1 FP saved registers Callee
-f10–11 fa0–1 FP arguments/return values Caller
-f12–17 fa2–7 FP arguments Caller
-f18–27 fs2–11 FP saved registers Callee
-f28–31 ft8–11 FP temporaries Caller
+<td>x2</td> <td>sp</td> <td>Stack pointer</td> <td>Callee</td>
+</tr>
+<tr>
+<td>x3</td> <td>gp</td> <td>Global pointer</td> <td>—</td>
+</tr>
+<tr>
+<td>x4</td> <td>tp</td> <td>Thread pointer</td> <td>—</td>
+</tr>
+<tr>
+<td>x5</td> <td>t0</td> <td>Temporary/alternate link register</td> <td>Caller</td>
+</tr>
+<tr>
+<td>x6–7</td> <td>t1–2</td> <td>Temporaries</td> <td>Caller</td>
+</tr>
+<tr>
+<td>x8</td> <td>s0/fp</td> <td>Saved register/frame pointer</td> <td>Callee</td>
+</tr>
+<tr>
+<td>x9</td> <td>s1</td> <td>Saved register</td> <td>Callee</td>
+</tr>
+<tr>
+<td>x10–11</td> <td>a0–1</td> <td>Function arguments/return values</td> <td>Caller</td>
+</tr>
+<tr>
+<td>x12–17</td> <td>a2–7</td> <td>Function arguments</td> <td>Caller</td>
+</tr>
+<tr>
+<td>x18–27</td> <td>s2–11</td> <td>Saved registers</td> <td>Callee</td>
+</tr>
+<tr>
+<td>x28–31</td> <td>t3–6</td> <td>Temporaries</td> <td>Caller</td>
+</tr>
 </tbody>
 </table>
 
 ### 2.2.5: ALU.v
+
 ### 2.2.6: byte_addressable.v
 ### 2.2.7: branch_condition.v
 ### 2.2.8: I/O files
