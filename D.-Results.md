@@ -19,21 +19,21 @@ We created three programs to demonstrate the capabilities of the processor and V
 
 This simple program is meant to test the color capabilities of the VGA controller. It simply prints out a string of text and rotates the color values over time.
 
-[Link to video]()
+[Link to video](https://youtu.be/1jOvt4AsQi4)
 [Link to code]()
 
 ### 2.2.2 Fibonacci Sequence
 
 This program calculates the fibonacci sequence printing it out to the screen one digit at a time. It was meant to test our input system and large number arithmetic.
 
-[Link to video]()
+[Link to video](https://youtu.be/Kc6Egap_E64)
 [Link to code]()
 
 ### 2.2.3 Chess
 
 This program allows the user to play the game of chess. On each turn, the user can select a piece to move, then a where to move the piece. The program displays to the user each legal move when a piece is selected and only allows legal moves to be made. The program supports doubled first pawn moves, pins, win detection, and stalemate detection. For the purpose of this demonstration the special moves of en-passant and castling have not been included.
 
-[Link to video]()
+[Link to video](https://youtu.be/PMMimDwKOqU)
 [Link to code]()
 
 ## 2.3 Potential Improvements
