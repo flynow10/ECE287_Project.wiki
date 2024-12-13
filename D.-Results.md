@@ -34,7 +34,7 @@ This program calculates the fibonacci sequence printing it out to the screen one
 This program allows the user to play the game of chess. On each turn, the user can select a piece to move, then a where to move the piece. The program displays to the user each legal move when a piece is selected and only allows legal moves to be made. The program supports doubled first pawn moves, pins, win detection, and stalemate detection. For the purpose of this demonstration the special moves of en-passant and castling have not been included.
 
 [Link to video](https://youtu.be/PMMimDwKOqU)
-[Link to code]()
+[Link to code](https://github.com/flynow10/ECE287_Project/blob/main/game/chess.c)
 
 ## 2.3 Potential Improvements
 
