@@ -86,7 +86,7 @@ The dual-port nature of the master buffer enables simultaneous reads and writes,
 # 2: RISC-V Processor
 ## 2.1: General Design
 
-The processor is an implementation of the RISC-V ISA specification using a Von-Neumann architecture meaning the instruction memory and data memory are stored in the same memory space. Programs are loaded into memory using the Intel .mif (memory initialization files) and executed using a 5 stage finite state machine. The processor is connected to the ascii master controller through a memory mapped I/O port allowing it to print to the screen with a special write character routine.
+The processor is an implementation of the RISC-V ISA specification using a Von-Neumann architecture meaning the instruction memory and data memory are stored in the same memory space. Programs are loaded into memory using the Intel .mif (memory initialization files) and executed using a 5 stage finite state machine. The processor is connected to the ascii master controller and the key buttons through memory mapped I/O ports allowing it to read input and print to the screen with a special write assembly routine.
 
 ## 2.2: File Functions
 ### 2.2.1: RISC_V.v
@@ -309,7 +309,20 @@ The RISC-V spec also gives recommendations for the usage of each of the register
 
 ### 2.2.5: ALU.v
 
-### 2.2.6: byte_addressable.v
-### 2.2.7: branch_condition.v
-### 2.2.8: I/O files
+The ALU is relatively simple, it takes two 32 bit operands and a 4 bit operation code as input and outputs a 32 bit result. The operations it can perform are Add, Sub, Shift Left, Shift Right Logical, Shift Right Arithmetic, Xor, Or, And, and Set less than (signed/unsigned).
 
+### 2.2.6: byte_addressable.v
+
+The byte addressable memory module is a wrapper around the standard 2-Port altsyncram module. The RISC-V ISA specifies three types of store and load instructions, bytes, half-words, and words. We are following the 32 bit (rv32i) architecture, so our word size is 32 bits (and half-words are 16 bits). The ISA also specifies that all half-words, words, should be writable and readable regardless alignment on addresses divisible by 4. To allow for quick access to all read instructions, the byte addressable module alternates between two ports of different sizes on the altsyncram module depending on which type of read operation is required. It is includes a small finite state machine which ensures that half-words do not overwrite the other half of the full word they are writing to.
+
+### 2.2.7: branch_condition.v
+
+The branch condition module, similar to the ALU performs mathematical operations to determine whether to take a branch or to continue with the normal flow of the program. It takes two 32 bit operands and a 3 bit operation as input and outputs a single bit which represents whether or not to take the branch. It can perform 6 operations, Equals, Not Equals, Signed Less Than, Unsigned Less Than, Signed Greater Than or Equal, and Unsigned Greater Than or Equal.
+
+### 2.2.8: I/O Files
+
+There are a few miscellaneous files in the IO folder which are used for debugging. These include a seven segment display module and a hex display module. When testing and a few switches were used to toggle what was displayed on the seven segments.
+
+## 2.3.1: Memory Mapped IO Ports
+
+There are many ways to interface a processor with external devices, the way we chose was to use memory mapped IO ports. Our processor memory has an address space of 17 bits, which doesn't take up the full 32 bits of our register. With this in mind we decided to connect our VGA module to the address space above the memory. We used a similar technique for reading from the value of the Key buttons by using a load instruction with a very high address.
