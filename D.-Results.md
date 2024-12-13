@@ -20,14 +20,14 @@ We created three programs to demonstrate the capabilities of the processor and V
 This simple program is meant to test the color capabilities of the VGA controller. It simply prints out a string of text and rotates the color values over time.
 
 [Link to video](https://youtu.be/1jOvt4AsQi4)
-[Link to code]()
+[Link to code](https://github.com/flynow10/ECE287_Project/blob/main/fun-text/fun-text.c)
 
 ### 2.2.2 Fibonacci Sequence
 
 This program calculates the fibonacci sequence printing it out to the screen one digit at a time. It was meant to test our input system and large number arithmetic.
 
 [Link to video](https://youtu.be/Kc6Egap_E64)
-[Link to code]()
+[Link to code](https://github.com/flynow10/ECE287_Project/blob/main/fibonacci/fibonacci.c)
 
 ### 2.2.3 Chess
 
